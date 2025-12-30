@@ -15,6 +15,7 @@ const navLinks = [
   { href: "#expect", label: "What to Expect" },
   { href: "#venue", label: "Venue" },
   { href: "#sponsor", label: "Sponsors" },
+  { href: "#faq", label: "FAQ" },
 ];
 
 export default function Navbar() {

@@ -2,13 +2,14 @@
  * DESIGN: Neon Void What to Expect Section
  * - Feature cards with icons and enhanced animations
  * - Staggered reveal with hover effects
- * - Neon accents and glowing effects
+ * - ReactBits-style animated background
  */
 
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { Lightbulb, BookOpen, Users, Trophy, Gamepad2, Coffee } from "lucide-react";
+import { GridBackground, ParticlesBackground } from "./backgrounds";
 
 const features = [
   {
@@ -79,25 +80,9 @@ export default function Expect() {
 
   return (
     <section id="expect" className="relative py-24 md:py-32 bg-gradient-to-b from-black via-[#050510] to-black overflow-hidden">
-      {/* Animated background grid pattern */}
-      <motion.div 
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `
-            linear-gradient(rgba(0,245,212,0.5) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(0,245,212,0.5) 1px, transparent 1px)
-          `,
-          backgroundSize: "60px 60px",
-        }}
-        animate={{
-          backgroundPosition: ["0px 0px", "60px 60px"],
-        }}
-        transition={{
-          duration: 20,
-          repeat: Infinity,
-          ease: "linear",
-        }}
-      />
+      {/* ReactBits-style animated backgrounds */}
+      <GridBackground color="#00f5d4" opacity={0.04} gridSize={60} />
+      <ParticlesBackground count={25} color="#00f5d4" minSize={1} maxSize={3} />
 
       {/* Floating orbs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">

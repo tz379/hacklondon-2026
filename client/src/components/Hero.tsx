@@ -10,6 +10,7 @@
 import { motion } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { createTimeline } from "animejs";
+import Countdown from "./Countdown";
 
 export default function Hero() {
   const astronautRef = useRef<HTMLImageElement>(null);
@@ -170,13 +171,23 @@ export default function Hero() {
         </motion.h1>
 
         <motion.h2 
-          className="font-display text-[#00f5d4] text-xl sm:text-2xl md:text-3xl lg:text-4xl mb-8"
+          className="font-display text-[#00f5d4] text-xl sm:text-2xl md:text-3xl lg:text-4xl mb-6"
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.7 }}
         >
           HACKLONDON 2026
         </motion.h2>
+
+        {/* Countdown Timer */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.8 }}
+          className="mb-4"
+        >
+          <Countdown />
+        </motion.div>
 
         {/* Floating astronaut with anime.js animation */}
         <motion.div 
