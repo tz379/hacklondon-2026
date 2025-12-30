@@ -1,25 +1,39 @@
-import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
-import { Streamdown } from 'streamdown';
-
-/**
- * All content in this page are only for example, replace with your own feature implementation
- * When building pages, remember your instructions in Frontend Best Practices, Design Guide and Common Pitfalls
+/*
+ * DESIGN: Neon Void - HackLondon 2026 Homepage
+ * 
+ * Design Philosophy:
+ * - Deep black background like cosmic void (#000000)
+ * - Electric cyan (#00f5d4) as primary accent
+ * - Neon pink (#ff006e) as secondary accent
+ * - Sharp edges, minimal rounded corners
+ * - High contrast typography with wide letter-spacing
+ * - Floating elements with subtle animations
  */
-export default function Home() {
-  // If theme is switchable in App.tsx, we can implement theme toggling like this:
-  // const { theme, toggleTheme } = useTheme();
 
+import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
+import About from "@/components/About";
+import Expect from "@/components/Expect";
+import Venue from "@/components/Venue";
+import Sponsors from "@/components/Sponsors";
+import LastYear from "@/components/LastYear";
+import Register from "@/components/Register";
+import Footer from "@/components/Footer";
+
+export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen bg-black text-white overflow-x-hidden">
+      <Navbar />
       <main>
-        {/* Example: lucide-react for icons */}
-        <Loader2 className="animate-spin" />
-        Example Page
-        {/* Example: Streamdown for markdown rendering */}
-        <Streamdown>Any **markdown** content</Streamdown>
-        <Button variant="default">Example Button</Button>
+        <Hero />
+        <About />
+        <Expect />
+        <Venue />
+        <Sponsors />
+        <LastYear />
+        <Register />
       </main>
+      <Footer />
     </div>
   );
 }
