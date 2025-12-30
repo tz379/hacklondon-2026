@@ -15,7 +15,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
 import { Plus, Trash2, Edit2, ArrowLeft, Bell, AlertTriangle, CheckCircle, AlertCircle, Info } from "lucide-react";
-import { Link } from "wouter";
+import { Link } from "react-router-dom";
 
 const typeOptions = [
   { value: "info", label: "Info", icon: Info, color: "text-[#00f5d4]" },
@@ -116,7 +116,7 @@ export default function AdminAnnouncements() {
         <AlertTriangle className="w-16 h-16 text-[#ff006e] mb-4" />
         <h1 className="font-display text-2xl mb-2">ACCESS DENIED</h1>
         <p className="text-white/60 mb-8">You need admin privileges to access this page.</p>
-        <Link href="/">
+        <Link to="/">
           <Button variant="outline" className="border-[#00f5d4] text-[#00f5d4]">
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back to Home
@@ -131,9 +131,7 @@ export default function AdminAnnouncements() {
       {/* Header */}
       <header className="border-b border-white/10 bg-black/50 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <Link href="/">
-              <Button variant="ghost" size="sm" className="text-white/70 hover:text-white">
+          <div className="flex items-center gap-4">            <Link to="/">              <Button variant="ghost" size="sm" className="text-white/70 hover:text-white">
                 <ArrowLeft className="w-4 h-4 mr-2" />
                 Back
               </Button>

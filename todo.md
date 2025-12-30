@@ -37,3 +37,10 @@
 - [x] Add vitest tests for announcement API
 - [ ] Connect Register buttons to actual registration form
 - [ ] Add more sponsor logos when available
+
+## React Router Upgrade
+- [x] Install react-router-dom and remove wouter
+- [x] Update App.tsx with React Router configuration
+- [x] Update all Link components to use React Router
+- [x] Update AdminAnnouncements page navigation
+- [x] Test all routes work correctly

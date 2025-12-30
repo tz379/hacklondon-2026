@@ -1,22 +1,22 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
-import { Route, Switch } from "wouter";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import AdminAnnouncements from "./pages/AdminAnnouncements";
 
-function Router() {
+function AppRoutes() {
   // make sure to consider if you need authentication for certain routes
   return (
-    <Switch>
-      <Route path={"/"} component={Home} />
-      <Route path={"/admin/announcements"} component={AdminAnnouncements} />
-      <Route path={"/404"} component={NotFound} />
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/admin/announcements" element={<AdminAnnouncements />} />
+      <Route path="/404" element={<NotFound />} />
       {/* Final fallback route */}
-      <Route component={NotFound} />
-    </Switch>
+      <Route path="*" element={<NotFound />} />
+    </Routes>
   );
 }
 
@@ -32,7 +32,9 @@ function App() {
       >
         <TooltipProvider>
           <Toaster />
-          <Router />
+          <BrowserRouter>
+            <AppRoutes />
+          </BrowserRouter>
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>
